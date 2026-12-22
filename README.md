@@ -1,33 +1,24 @@
-# CLOUD 9 — GitHub Pages website
+# CLOUD 9 website — GitHub Pages
 
-A responsive three-page static website concept for CLOUD 9:
-- `index.html` — Home
-- `discover.html` — Ingredients, product features and interactive colour-shift illustration
-- `rewards.html` — Scan 10, Get 1 Free promotion and a local demo progress tracker
+This folder contains the updated three-page CLOUD 9 website.
 
-## Publish free with GitHub Pages
+## Files
+- `index.html` — homepage with the supplied CLOUD 9 product image
+- `discover.html` — ingredients and interactive butterfly pea colour-change demonstration
+- `rewards.html` — Scan 10 Get 1 Free explanation and a demo points tracker
+- `assets/css/styles.css` — responsive design
+- `assets/js/script.js` — navigation and page interactions
+- `assets/images/cloud9-product-hero.webp` — supplied product image
 
-1. Sign in or create a free account at https://github.com/.
-2. Create a new **public** repository. A suggested name is `cloud9-website`.
-3. Upload the contents of this folder to the repository's root. Keep the `assets` folder structure intact.
-4. Open the repository's **Settings → Pages**.
-5. Under **Build and deployment**, choose **Deploy from a branch**.
-6. Select branch **main** and folder **/(root)**, then click **Save**.
-7. Wait for GitHub Pages to publish. Your site address will look like `https://YOUR-USERNAME.github.io/cloud9-website/`.
+## Publish on GitHub Pages
+1. Extract this ZIP on your computer.
+2. Open your `cloud9-website` repository on GitHub.
+3. Choose **Add file → Upload files**.
+4. Upload the contents of the extracted `CLOUD9_updated_website` folder, including the `assets` folder.
+5. When GitHub asks whether to replace existing files, confirm the replacements.
+6. Commit the changes to the `main` branch.
+7. Open **Settings → Pages** and choose **Deploy from a branch**, branch `main`, folder `/(root)`, then Save.
+8. Wait a few minutes and open your GitHub Pages URL.
 
-If you name the repository `YOUR-USERNAME.github.io`, the site address will instead be `https://YOUR-USERNAME.github.io/`.
-
-## Important project notes
-
-- This is a static front-end website. The rewards page includes an interactive **demo** tracker saved in the visitor's browser. It is not a real loyalty system.
-- Do not use the demo tracker to issue real rewards. A production rewards programme needs a backend/database, customer authentication, unique single-use bottle-code validation, and a seller-side redemption check.
-- The product bottle shown on the home page is a CSS illustration, not a photograph of the final bottle. Replace it with an approved product photograph when available.
-- Ingredient descriptions are general. Confirm the final recipe, caffeine status, nutritional values, allergens, shelf life and storage instructions before making definitive product claims.
-- Social links and contact details have not been invented. Add official brand accounts and contact information when available.
-- The Google Fonts connection requires an internet connection; the site uses fallback fonts if unavailable.
-
-## Customising the website
-
-- Edit text in the three HTML files.
-- Change colours near the top of `assets/css/styles.css` in the `:root` section.
-- Edit interactions in `assets/js/script.js`.
+## Important project note
+The rewards tracker is a front-end demonstration only. It stores a demo count in the visitor's browser. A real rewards programme requires a secure backend/database, customer accounts, unique-code validation and redemption verification. Confirm the final recipe, product claims, nutrition and allergen information against the actual product before publishing them as factual label claims.

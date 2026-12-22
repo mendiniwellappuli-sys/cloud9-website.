@@ -1,71 +1,51 @@
-// CLOUD 9 front-end interactions. Rewards are a local demo, not a live loyalty system.
 document.addEventListener("DOMContentLoaded", () => {
-  const year = document.querySelector("[data-year]");
-  if (year) year.textContent = new Date().getFullYear();
-
-  const menuButton = document.querySelector(".menu-toggle");
-  const nav = document.querySelector(".nav");
-  if (menuButton && nav) {
-    menuButton.addEventListener("click", () => {
-      const open = nav.classList.toggle("open");
-      menuButton.setAttribute("aria-expanded", String(open));
-      menuButton.textContent = open ? "×" : "☰";
+  const toggle = document.querySelector(".menu-toggle");
+  const nav = document.querySelector(".nav-links");
+  if (toggle && nav) {
+    toggle.addEventListener("click", () => {
+      const isOpen = nav.classList.toggle("open");
+      toggle.setAttribute("aria-expanded", String(isOpen));
+      toggle.textContent = isOpen ? "×" : "☰";
     });
   }
 
-  const glass = document.getElementById("colourGlass");
-  const label = document.getElementById("colourLabel");
-  const limeButton = document.getElementById("limeButton");
-  const resetColour = document.getElementById("resetColour");
-  if (glass && limeButton && resetColour) {
-    limeButton.addEventListener("click", () => {
-      glass.classList.add("changed");
-      if (label) label.textContent = "CITRUS VIOLET";
-      limeButton.textContent = "✓ Lime added";
-      limeButton.disabled = true;
-      limeButton.style.opacity = ".7";
-    });
-    resetColour.addEventListener("click", () => {
-      glass.classList.remove("changed");
-      if (label) label.textContent = "BOTANICAL BLUE";
-      limeButton.textContent = "＋ Add a squeeze of lime";
-      limeButton.disabled = false;
-      limeButton.style.opacity = "1";
+  const colourButton = document.getElementById("colour-toggle");
+  const glass = document.getElementById("colour-glass");
+  const caption = document.getElementById("colour-caption");
+  if (colourButton && glass) {
+    colourButton.addEventListener("click", () => {
+      const changed = glass.classList.toggle("purple");
+      caption.textContent = changed
+        ? "A citrus twist! The demo colour has shifted towards violet."
+        : "Your drink is showing its signature blue.";
+      colourButton.textContent = changed ? "Return to blue ✦" : "Add a citrus twist ✦";
     });
   }
 
-  const grid = document.getElementById("stampGrid");
-  if (grid) {
-    const key = "cloud9-demo-bottle-count";
-    let count = Math.max(0, Math.min(10, Number(localStorage.getItem(key) || 0)));
-    const number = document.getElementById("progressNumber");
-    const message = document.getElementById("progressMessage");
-    const fill = document.getElementById("progressFill");
-    const unlocked = document.getElementById("rewardUnlocked");
-    const add = document.getElementById("addDemoBottle");
-    const reset = document.getElementById("resetDemo");
-
-    function render() {
-      grid.innerHTML = "";
-      for (let i = 1; i <= 10; i++) {
-        const stamp = document.createElement("div");
-        stamp.className = "stamp" + (i <= count ? " filled" : "");
-        stamp.innerHTML = (i <= count ? "✓" : "☁") + `<small>${String(i).padStart(2, "0")}</small>`;
-        grid.appendChild(stamp);
-      }
-      if (number) number.textContent = `${count} / 10`;
-      if (fill) fill.style.width = `${count * 10}%`;
-      if (message) message.textContent = count === 10 ? "You've collected all 10 demo bottles!" : count === 0 ? "Your first bottle is waiting." : `You're only ${10 - count} bottle${10 - count === 1 ? "" : "s"} away from your free CLOUD 9!`;
-      if (unlocked) unlocked.hidden = count < 10;
-      if (add) {
-        add.disabled = count >= 10;
-        add.textContent = count >= 10 ? "✓ Demo reward unlocked" : "＋ Add a demo bottle";
-        add.style.opacity = count >= 10 ? ".65" : "1";
-      }
-      localStorage.setItem(key, String(count));
-    }
-    if (add) add.addEventListener("click", () => { if (count < 10) { count++; render(); } });
-    if (reset) reset.addEventListener("click", () => { count = 0; render(); });
+  const count = document.getElementById("points-count");
+  const fill = document.getElementById("progress-fill");
+  const message = document.getElementById("progress-message");
+  const add = document.getElementById("add-point");
+  const reset = document.getElementById("reset-points");
+  if (count && fill && add && reset) {
+    let points = Math.min(10, Math.max(0, Number(localStorage.getItem("cloud9DemoPoints") || 0)));
+    const render = () => {
+      count.textContent = points;
+      fill.style.width = `${points * 10}%`;
+      message.textContent = points >= 10
+        ? "Amazing! The demo tracker shows 10 points — your free-drink reward is unlocked in this demonstration."
+        : `${10 - points} more ${10 - points === 1 ? "point" : "points"} to reach your demo reward.`;
+    };
+    add.addEventListener("click", () => {
+      points = Math.min(10, points + 1);
+      localStorage.setItem("cloud9DemoPoints", String(points));
+      render();
+    });
+    reset.addEventListener("click", () => {
+      points = 0;
+      localStorage.setItem("cloud9DemoPoints", "0");
+      render();
+    });
     render();
   }
 });

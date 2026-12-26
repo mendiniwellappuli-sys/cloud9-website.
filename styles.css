@@ -37,3 +37,12 @@ body {
 .moments-section {
     background: transparent;
 }
+.ingredient-photo {
+    width: 100%;
+    max-width: 220px;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 18px;
+    display: block;
+    margin: 15px auto;
+}

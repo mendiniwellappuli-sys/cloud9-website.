@@ -10,3 +10,30 @@
     display: block;
     margin: 15px auto;
 }
+/* CLOUD 9 Butterfly Pea Background - All Pages */
+
+body {
+    background-image:
+        linear-gradient(
+            rgba(235, 247, 255, 0.35),
+            rgba(235, 247, 255, 0.35)
+        ),
+        url("butterfly-pea-bg.png");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+/* Show background through main sections */
+
+.hero,
+.page-hero,
+.discover-hero,
+.rewards-hero,
+.intro-section,
+.ingredients-section,
+.moments-section {
+    background: transparent;
+}

@@ -36,6 +36,7 @@ document.addEventListener("DOMContentLoaded", () => {
         ? "Amazing! The demo tracker shows 10 points — your free-drink reward is unlocked in this demonstration."
         : `${10 - points} more ${10 - points === 1 ? "point" : "points"} to reach your demo reward.`;
     };
+    add-point
     add.addEventListener("click", () => {
       points = Math.min(10, points + 1);
       localStorage.setItem("cloud9DemoPoints", String(points));

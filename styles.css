@@ -92,3 +92,33 @@ body {
     font-size: 13px;
     opacity: 0.85;
 }
+/* CLOUD 9 Footer Navigation */
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+    margin: 25px 0;
+}
+
+.footer-links a {
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.footer-links a:hover {
+    text-decoration: underline;
+}
+
+.cloud9-footer .copyright {
+    font-size: 13px;
+    opacity: 0.85;
+    margin-top: 25px;
+}
+
+.footer-message {
+    font-style: italic;
+    font-size: 14px;
+}

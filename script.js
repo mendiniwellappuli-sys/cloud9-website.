@@ -31,12 +31,12 @@ document.addEventListener("DOMContentLoaded", () => {
     let points = Math.min(10, Math.max(0, Number(localStorage.getItem("cloud9DemoPoints") || 0)));
     const render = () => {
       count.textContent = points;
-      fill.style.width = `${points * 10}%`;
+fill.style.width = `${points * 10}%`;
       message.textContent = points >= 10
         ? "Amazing! The demo tracker shows 10 points — your free-drink reward is unlocked in this demonstration."
-        : `${10 - points} more ${10 - points === 1 ? "point" : "points"} to reach your demo reward.`;
+: `${10 - points} more ${10 - points === 1 ? "point" : "points"} to reach your demo reward.`;
     };
-    add-point
+
     add.addEventListener("click", () => {
       points = Math.min(10, points + 1);
       localStorage.setItem("cloud9DemoPoints", String(points));

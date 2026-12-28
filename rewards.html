@@ -24,9 +24,22 @@
       <div class="tracker-heading"><div><span class="eyebrow">Your demo rewards tracker</span><h2>You're on your way!</h2></div><div class="tracker-count"><strong id="points-count">0</strong><span>/ 10 points</span></div></div>
       <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
       <p class="progress-message" id="progress-message" aria-live="polite">Add a demo point to see your progress.</p>
-      <button class="btn btn-primary" id="add-point" type="button">
-    ＋ Add demo point
-</button>
+     <div class="tracker-actions">
+
+    <button class="btn btn-primary"
+            id="add-point"
+            type="button">
+        + Add demo point
+    </button>
+
+    <button class="btn btn-outline"
+            id="reset-points"
+            type="button">
+        Reset demo
+    </button>
+
+</div>
+
       <p class="small-note">This is a front-end demonstration only. Points are saved in this browser for demonstration purposes; they are not verified bottle codes or real customer rewards.</p>
     </div>
   </section>

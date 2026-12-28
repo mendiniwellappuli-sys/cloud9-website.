@@ -46,3 +46,49 @@ body {
     display: block;
     margin: 15px auto;
 }
+/* CLOUD 9 Contact Footer */
+
+.cloud9-footer {
+    background: linear-gradient(
+        135deg,
+        #65B9F4,
+        #7664C9
+    );
+
+    color: white;
+    text-align: center;
+    padding: 45px 20px;
+    border-radius: 25px 25px 0 0;
+    margin-top: 50px;
+}
+
+.cloud9-footer h2 {
+    font-size: 28px;
+    margin-bottom: 15px;
+}
+
+.cloud9-footer p {
+    margin: 15px 0;
+    line-height: 1.8;
+}
+
+.contact-details {
+    margin: 25px auto;
+    max-width: 500px;
+}
+
+.contact-details a {
+    color: white;
+    font-weight: bold;
+    text-decoration: underline;
+}
+
+.footer-slogan {
+    font-style: italic;
+    font-size: 18px;
+}
+
+.copyright {
+    font-size: 13px;
+    opacity: 0.85;
+}
